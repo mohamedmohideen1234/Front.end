@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -789,4 +789,252 @@
       },
       {
         id: 7,
-        n
+        name: 'Iron Man Mask',
+        category: 'Helmets & Masks',
+        price: 2999,
+        mrp: 4299,
+        rating: 4.9,
+        reviews: 1680,
+        badge: 'HOT DEAL',
+        desc: 'Red and gold faceplate with glowing eye visor.',
+        img: 'https://images.unsplash.com/photo-1588497859490-85d1c17db96d?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 8,
+        name: 'Iron Man Costume',
+        category: 'Costumes',
+        price: 4299,
+        mrp: 5999,
+        rating: 4.8,
+        reviews: 910,
+        badge: '28% OFF',
+        desc: 'Crimson and gold armor suit with glowing chest core.',
+        img: 'https://images.unsplash.com/photo-1608889825103-eb5ed706fc64?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    function fallbackSvg(label) {
+      const safeText = encodeURIComponent(label);
+      return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%236d28d9"/><stop offset="50%" stop-color="%232563eb"/><stop offset="100%" stop-color="%23d946ef"/></linearGradient></defs><rect width="400" height="300" fill="url(%23g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23ffffff" font-family="sans-serif" font-size="22" font-weight="bold">${safeText}</text></svg>`;
+    }
+
+    const cart = {};
+    let selectedCategory = 'All';
+    let sortMode = 'featured';
+
+    function goScreen(screenId) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      if (screenId === 'home-screen') document.getElementById('tab-home').classList.add('active');
+      if (screenId === 'checkout-screen') {
+        document.getElementById('tab-checkout').classList.add('active');
+        renderBag();
+      }
+      if (screenId === 'done-screen') document.getElementById('tab-done').classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateCartCount() {
+      const count = Object.values(cart).reduce((a, b) => a + b, 0);
+      document.getElementById('bottom-cart-count').textContent = count;
+    }
+
+    function addToCart(id, openCheckoutAfter = false) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartCount();
+      if (openCheckoutAfter) {
+        goScreen('checkout-screen');
+      }
+    }
+
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      updateCartCount();
+      renderBag();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter((item) => {
+        const catOk = selectedCategory === 'All' || item.category === selectedCategory;
+        const textOk =
+          item.name.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query);
+        return catOk && textOk;
+      });
+
+      if (sortMode === 'price-low') filtered.sort((a, b) => a.price - b.price);
+      if (sortMode === 'price-high') filtered.sort((a, b) => b.price - a.price);
+      if (sortMode === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById('product-grid').innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card">
+            <div class="img-box">
+              <span class="save-tag">${item.badge}</span>
+              <img
+                src="${item.img}"
+                alt="${item.name}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src=fallbackSvg('${item.name.replace(/'/g, '')}');"
+              />
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">${item.name}</h2>
+              <p class="card-desc">${item.desc}</p>
+              <div class="rating-row">
+                <span class="stars">★★★★★</span>
+                <span class="rating-val">${item.rating.toFixed(1)}</span>
+                <span class="rating-cnt">(${item.reviews})</span>
+              </div>
+              <div class="price-row">
+                <span class="price-val">₹${item.price.toLocaleString('en-IN')}</span>
+                <span class="mrp-val">₹${item.mrp.toLocaleString('en-IN')}</span>
+              </div>
+              <span class="prime-badge">EC print Free Delivery</span>
+              <div class="card-btns">
+                <button class="btn-add" type="button" onclick="addToCart(${item.id}, false)">+ Bag</button>
+                <button class="btn-buy" type="button" onclick="addToCart(${item.id}, true)">Buy Now</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function renderBag() {
+      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      const bagEl = document.getElementById('bag-items');
+
+      if (entries.length === 0) {
+        bagEl.innerHTML = '<p style="color:var(--text-soft); font-size:0.88rem;">Your bag is empty. Add items from the Store tab.</p>';
+        document.getElementById('bag-total').textContent = '₹0';
+        return;
+      }
+
+      let total = 0;
+      bagEl.innerHTML = entries
+        .map(([id, qty]) => {
+          const item = PRODUCTS.find((p) => p.id === Number(id));
+          if (!item) return '';
+          total += item.price * qty;
+          return `
+            <div class="bag-item">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img
+                  class="bag-thumb"
+                  src="${item.img}"
+                  alt="${item.name}"
+                  onerror="this.onerror=null;this.src=fallbackSvg('${item.name.replace(/'/g, '')}');"
+                />
+                <div>
+                  <div style="font-weight:700; font-size:0.9rem;">${item.name}</div>
+                  <div style="color:var(--lavender); font-size:0.78rem;">₹${item.price.toLocaleString('en-IN')} each</div>
+                  <div class="qty-box">
+                    <button type="button" onclick="changeQty(${item.id}, -1)">−</button>
+                    <span style="font-weight:800; font-size:0.84rem;">${qty}</span>
+                    <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
+                  </div>
+                </div>
+              </div>
+              <div style="font-weight:800; color:var(--lavender-bright);">
+                ₹${(item.price * qty).toLocaleString('en-IN')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.getElementById('bag-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+    }
+
+    document.getElementById('category-chips').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('chip')) return;
+      document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+      e.target.classList.add('active');
+      selectedCategory = e.target.dataset.cat;
+      renderProducts();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      sortMode = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('search-input').addEventListener('input', renderProducts);
+
+    document.getElementById('order-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      if (entries.length === 0) {
+        goScreen('home-screen');
+        return;
+      }
+
+      const name = document.getElementById('buyer-name').value.trim();
+      const phone = document.getElementById('buyer-phone').value.trim();
+      const address = document.getElementById('buyer-address').value.trim();
+      const pay = document.getElementById('buyer-pay').value;
+
+      let total = 0;
+      const summary = entries.map(([id, qty]) => {
+        const p = PRODUCTS.find((item) => item.id === Number(id));
+        total += p.price * qty;
+        return `${p.name} × ${qty}`;
+      });
+
+      const orderId = 'EC-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('receipt-box').innerHTML = `
+        <div class="receipt-row"><span>Order ID</span><span>#${orderId}</span></div>
+        <div class="receipt-row"><span>Store</span><span>EC print</span></div>
+        <div class="receipt-row"><span>Customer</span><span>${name} (${phone})</span></div>
+        <div class="receipt-row"><span>Address</span><span>${address}</span></div>
+        <div class="receipt-row"><span>Items</span><span>${summary.join(', ')}</span></div>
+        <div class="receipt-row"><span>Payment</span><span>${pay}</span></div>
+        <div class="receipt-row"><span>Total</span><span>₹${total.toLocaleString('en-IN')}</span></div>
+      `;
+
+      Object.keys(cart).forEach((k) => delete cart[k]);
+      updateCartCount();
+      document.getElementById('order-form').reset();
+      goScreen('done-screen');
+    });
+
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // PWA Install Prompt
+    let deferredPrompt;
+    const installBtn = document.getElementById('install-btn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.add('visible');
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.classList.remove('visible');
+    });
+
+    renderProducts();
+    updateCartCount();
+  </script>
+</body>
+</html>
+
