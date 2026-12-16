@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EC print — Everyday 3D Print &amp; Shopping Store</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #5b6475;
+      --line: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #ccfbf1;
+      --star: #f59e0b;
+      --success: #16a34a;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 14px 20px;
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand h1 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 420px;
+      min-width: 210px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .cart-btn {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .cat-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .sort-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+    }
+
+    .stage-wrap {
+      position: relative;
+      height: 210px;
+      background: radial-gradient(circle at top, #f0fdfa 0%, #e2e8f0 100%);
+      border-bottom: 1px solid var(--line);
+      cursor: grab;
+    }
+
+    .stage-wrap:active {
+      cursor: grabbing;
+    }
+
+    .stage-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.86);
+      padding: 3px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .rating-pill {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .star {
+      color: var(--star);
+    }
+
+    .reviews {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      margin-top: auto;
+    }
+
+    .price-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .mrp {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .add-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cart-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-ctrl button {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--success);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .order-msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--success);
+      font-weight: 700;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-box">EC</div>
+        <div>
+          <h1>EC print</h1>
+          <span>Everyday Shopping &amp; 3D Print Store</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="Search everyday items on EC print..." />
+      </div>
+
+      <button class="cart-btn" onclick="toggleCart(true)">
+        <span>Cart</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="cat-list" id="cat-list">
+        <button class="cat-btn active" data-cat="All">All Products</button>
+        <button class="cat-btn" data-cat="Apparel & Bags">Apparel &amp; Bags</button>
+        <button class="cat-btn" data-cat="Desk & Study">Desk &amp; Study</button>
+        <button class="cat-btn" data-cat="Kitchen & Daily">Kitchen &amp; Daily</button>
+      </div>
+
+      <select class="sort-select" id="sort-select">
+        <option value="popular">Sort: Popular</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+      </select>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="handleBackdropClick(event)">
+    <aside class="drawer">
+      <div>
+        <div class="drawer-head">
+          <h2>EC print Bag</h2>
+          <button class="close-btn" onclick="toggleCart(false)">×</button>
+        </div>
+        <div class="cart-list" id="cart-list"></div>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.05rem;">
+          <span>Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkoutCart()">Checkout Now</button>
+        <div class="order-msg" id="order-msg"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Custom Print Ceramic Mug',
+        category: 'Kitchen & Daily',
+        price: 299,
+        mrp: 449,
+        rating: 4.6,
+        reviews: 528,
+        color: 0x0f766e,
+        shape: 'mug',
+        desc: 'Glossy everyday mug with crisp full-wrap print quality.'
+      },
+      {
+        id: 2,
+        name: 'Everyday Cotton Graphic Tee',
+        category: 'Apparel & Bags',
+        price: 599,
+        mrp: 899,
+        rating: 4.5,
+        reviews: 410,
+        color: 0x2563eb,
+        shape: 'tee',
+        desc: 'Soft breathable cotton t-shirt with fade-resistant print.'
+      },
+      {
+        id: 3,
+        name: 'Hardcover Spiral Notebook',
+        category: 'Desk & Study',
+        price: 249,
+        mrp: 349,
+        rating: 4.7,
+        reviews: 615,
+        color: 0xd97706,
+        shape: 'notebook',
+        desc: 'Smooth ruled pages and sturdy printed cover for daily notes.'
+      },
+      {
+        id: 4,
+        name: 'Canvas Tote Carry Bag',
+        category: 'Apparel & Bags',
+        price: 399,
+        mrp: 599,
+        rating: 4.4,
+        reviews: 289,
+        color: 0x7c3aed,
+        shape: 'tote',
+        desc: 'Reusable heavy-duty canvas bag for books, groceries, and errands.'
+      },
+      {
+        id: 5,
+        name: 'Insulated Sipper Bottle (750ml)',
+        category: 'Kitchen & Daily',
+        price: 549,
+        mrp: 799,
+        rating: 4.6,
+        reviews: 374,
+        color: 0xe11d48,
+        shape: 'bottle',
+        desc: 'Spill-resistant daily bottle with matte finish and sturdy lid.'
+      },
+      {
+        id: 6,
+        name: 'Desktop Organizer & Pen Stand',
+        category: 'Desk & Study',
+        price: 449,
+        mrp: 699,
+        rating: 4.5,
+        reviews: 198,
+        color: 0x334155,
+        shape: 'organizer',
+        desc: 'Keeps pens, markers, and small tools neat on your study desk.'
+      }
+    ];
+
+    let selectedCat = 'All';
+    let searchTerm = '';
+    let sortBy = 'popular';
+    const cart = {};
+    const scenes = [];
+
+    function buildProductMesh(shape, colorHex) {
+      const group = new THREE.Group();
+      const mainMat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.35,
+        metalness: 0.12
+      });
+      const accentMat = new THREE.MeshStandardMaterial({
+        color: 0xf8fafc,
+        roughness: 0.5,
+        metalness: 0.08
+      });
+      const darkMat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        roughness: 0.6,
+        metalness: 0.2
+      });
+
+      if (shape === 'mug') {
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.7, 1.25, 28), mainMat);
+        const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.735, 0.735, 0.28, 28), accentMat);
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.1, 14, 24, Math.PI), mainMat);
+        handle.rotation.z = -Math.PI / 2;
+        handle.position.set(0.74, 0, 0);
+        group.add(body, stripe, handle);
+      } else if (shape === 'tee') {
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.35, 0.32), mainMat);
+        const leftSleeve = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.45, 0.32), mainMat);
+        leftSleeve.position.set(-0.78, 0.42, 0);
+        leftSleeve.rotation.z = 0.25;
+        const rightSleeve = leftSleeve.clone();
+        rightSleeve.position.x = 0.78;
+        rightSleeve.rotation.z = -0.25;
+        const badge = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.35, 0.34), accentMat);
+        badge.position.set(0, 0.1, 0);
+        group.add(torso, leftSleeve, rightSleeve, badge);
+      } else if (shape === 'notebook') {
+        const cover = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.45, 0.24), mainMat);
+        const pages = new THREE.Mesh(new THREE.BoxGeometry(1.02, 1.38, 0.18), accentMat);
+        pages.position.z = 0.04;
+        const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.45, 12), darkMat);
+        spine.position.set(-0.56, 0, 0.06);
+        group.add(cover, pages, spine);
+      } else if (shape === 'tote') {
+        const bag = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.25, 0.42), mainMat);
+        const strapL = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.055, 12, 20, Math.PI), darkMat);
+        strapL.position.set(-0.32, 0.62, 0);
+        const strapR = strapL.clone();
+        strapR.position.x = 0.32;
+        group.add(bag, strapL, strapR);
+      } else if (shape === 'bottle') {
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.45, 24), mainMat);
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 0.32, 24), accentMat);
+        neck.position.y = 0.88;
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.24, 24), darkMat);
+        cap.position.y = 1.14;
+        group.add(body, neck, cap);
+      } else {
+        // organizer
+        const base = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.16, 0.75), darkMat);
+        base.position.y = -0.62;
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.36, 1.05, 24), mainMat);
+        cup.position.set(-0.28, -0.02, 0);
+        const slot = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.75, 0.55), accentMat);
+        slot.position.set(0.32, -0.17, 0);
+        group.add(base, cup, slot);
+      }
+
+      return group;
+    }
+
+    function init3DCanvases() {
+      scenes.length = 0;
+      document.querySelectorAll('.stage-canvas').forEach((canvas) => {
+        const shape = canvas.dataset.shape;
+        const color = Number(canvas.dataset.color);
+        const width = canvas.clientWidth || 280;
+        const height = canvas.clientHeight || 210;
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(width, height, false);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 50);
+        camera.position.set(0, 0.35, 3.6);
+
+        const ambient = new THREE.AmbientLight(0xffffff, 1.35);
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
+        keyLight.position.set(3, 4, 5);
+        scene.add(ambient, keyLight);
+
+        const mesh = buildProductMesh(shape, color);
+        scene.add(mesh);
+
+        let isDragging = false;
+        let prevX = 0;
+        let prevY = 0;
+
+        canvas.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+
+        window.addEventListener('pointerup', () => {
+          isDragging = false;
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          mesh.rotation.y += dx * 0.012;
+          mesh.rotation.x += dy * 0.012;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+
+        scenes.push({
+          renderer,
+          scene,
+          camera,
+          mesh,
+          getDragging: () => isDragging
+        });
+      });
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      for (const item of scenes) {
+        if (!item.getDragging()) {
+          item.mesh.rotation.y += 0.008;
+        }
+        item.renderer.render(item.scene, item.camera);
+      }
+    }
+
+    function getFilteredProducts() {
+      const list = PRODUCTS.filter((p) => {
+        const matchCat = selectedCat === 'All' || p.category === selectedCat;
+        const matchText =
+          p.name.toLowerCase().includes(searchTerm) ||
+          p.desc.toLowerCase().includes(searchTerm);
+        return matchCat && matchText;
+      });
+
+      if (sortBy === 'price-low') list.sort((a, b) => a.price - b.price);
+      if (sortBy === 'price-high') list.sort((a, b) => b.price - a.price);
+      if (sortBy === 'rating') list.sort((a, b) => b.rating - a.rating);
+      return list;
+    }
+
+    function renderGrid() {
+      const items = getFilteredProducts();
+      const grid = document.getElementById('product-grid');
+
+      grid.innerHTML = items
+        .map(
+          (p) => `
+          <article class="card">
+            <div class="stage-wrap">
+              <span class="cat-tag">${p.category}</span>
+              <canvas
+                class="stage-canvas"
+                data-shape="${p.shape}"
+                data-color="${p.color}"
+              ></canvas>
+              <span class="stage-hint">Drag to rotate 3D</span>
+            </div>
+
+            <div class="card-body">
+              <h3 class="title">${p.name}</h3>
+              <p class="desc">${p.desc}</p>
+
+              <div class="rating-row">
+                <span class="rating-pill"><span class="star">★</span> ${p.rating.toFixed(1)}</span>
+                <span class="reviews">(${p.reviews} ratings)</span>
+              </div>
+
+              <div class="card-footer">
+                <div class="price-box">
+                  <span class="price">₹${p.price.toLocaleString('en-IN')}</span>
+                  <span class="mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
+                </div>
+                <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      init3DCanvases();
+    }
+
+    window.addToCart = function (id) {
+      cart[id] = (cart[id] || 0) + 1;
+      document.getElementById('order-msg').textContent = '';
+      renderCart();
+    };
+
+    window.changeQty = function (id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderCart();
+    };
+
+    function renderCart() {
+      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      const totalQty = entries.reduce((sum, [, q]) => sum + q, 0);
+      document.getElementById('cart-count').textContent = totalQty;
+
+      const listEl = document.getElementById('cart-list');
+      if (entries.length === 0) {
+        listEl.innerHTML = '<p style="color:#5b6475; font-size:0.9rem;">Your EC print bag is empty.</p>';
+        document.getElementById('cart-total').textContent = '₹0';
+        return;
+      }
+
+      let totalPrice = 0;
+      listEl.innerHTML = entries
+        .map(([id, qty]) => {
+          const item = PRODUCTS.find((p) => p.id === Number(id));
+          if (!item) return '';
+          totalPrice += item.price * qty;
+          return `
+            <div class="cart-item">
+              <div>
+                <div style="font-weight:700;">${item.name}</div>
+                <div style="color:#5b6475; font-size:0.8rem;">₹${item.price.toLocaleString('en-IN')} each</div>
+              </div>
+              <div class="qty-ctrl">
+                <button onclick="changeQty(${item.id}, -1)">−</button>
+                <span>${qty}</span>
+                <button onclick="changeQty(${item.id}, 1)">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.getElementById('cart-total').textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
+    }
+
+    window.toggleCart = function (open) {
+      document.getElementById('drawer-backdrop').classList.toggle('open', open);
+    };
+
+    window.handleBackdropClick = function (e) {
+      if (e.target.id === 'drawer-backdrop') toggleCart(false);
+    };
+
+    window.checkoutCart = function () {
+      const hasItems = Object.values(cart).some((q) => q > 0);
+      const msgEl = document.getElementById('order-msg');
+      if (!hasItems) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'Add at least one item before checkout.';
+        return;
+      }
+      Object.keys(cart).forEach((k) => delete cart[k]);
+      renderCart();
+      msgEl.style.color = '#16a34a';
+      msgEl.textContent = 'Order placed! Thank you for shopping at EC print.';
+    };
+
+    document.getElementById('cat-list').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('cat-btn')) return;
+      document.querySelectorAll('.cat-btn').forEach((b) => b.classList.remove('active'));
+      e.target.classList.add('active');
+      selectedCat = e.target.dataset.cat;
+      renderGrid();
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderGrid();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      sortBy = e.target.value;
+      renderGrid();
+    });
+
+    renderGrid();
+    renderCart();
+    animate();
+  </script>
+</body>
+</html>
