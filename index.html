@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EC print — Everyday 3D Print &amp; Shopping Store</title>
+  <title>EC print — Avengers &amp; Doomsday 3D Store</title>
   <style>
     :root {
-      --bg: #f4f6fa;
-      --surface: #ffffff;
-      --ink: #111827;
-      --muted: #5b6475;
-      --line: #e2e8f0;
-      --accent: #0f766e;
-      --accent-dark: #115e59;
-      --accent-soft: #ccfbf1;
-      --star: #f59e0b;
-      --success: #16a34a;
-      --radius: 16px;
+      --bg-deep: #090d16;
+      --nav-bg: #131921;
+      --subnav-bg: #1f2937;
+      --surface: #111827;
+      --surface-elevated: #192234;
+      --border: #28354d;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --amazon-gold: #febd69;
+      --amazon-orange: #ff9900;
+      --amazon-orange-hover: #f3a847;
+      --prime-cyan: #38bdf8;
+      --doom-emerald: #10b981;
+      --star-gold: #fbbf24;
+      --radius: 14px;
     }
 
     * {
@@ -27,183 +31,308 @@
     }
 
     body {
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(255, 153, 0, 0.07), transparent 45%),
+        var(--bg-deep);
+      color: var(--text-main);
       min-height: 100vh;
+      line-height: 1.45;
     }
 
-    /* Header */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
+    /* Amazon-style Dark Top Bar */
+    .top-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid #232f3e;
+      padding: 12px 20px;
       position: sticky;
       top: 0;
-      z-index: 30;
-      padding: 14px 20px;
+      z-index: 50;
     }
 
-    .nav-wrap {
-      max-width: 1180px;
+    .nav-container {
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
-    .brand {
+    .brand-logo {
       display: flex;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
     }
 
-    .brand-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), #0284c7);
-      color: #fff;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      font-size: 0.95rem;
+    .logo-emblem {
+      background: linear-gradient(135deg, var(--amazon-orange), #ef4444);
+      color: #0b0f17;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 8px 11px;
+      border-radius: 10px;
       letter-spacing: -0.5px;
     }
 
-    .brand h1 {
-      font-size: 1.22rem;
-      font-weight: 800;
-      letter-spacing: -0.2px;
+    .brand-text {
+      display: flex;
+      flex-direction: column;
     }
 
-    .brand span {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--muted);
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.3px;
     }
 
-    .search-box {
+    .brand-title span {
+      color: var(--amazon-gold);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--prime-cyan);
+      font-weight: 600;
+    }
+
+    /* Amazon Search Bar */
+    .search-bar {
       flex: 1;
-      max-width: 420px;
-      min-width: 210px;
+      max-width: 560px;
+      min-width: 240px;
+      display: flex;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #1f2937;
     }
 
-    .search-box input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--bg);
+    .search-bar:focus-within {
+      border-color: var(--amazon-orange);
+    }
+
+    .search-scope {
+      background: #2b3648;
+      color: #e5e7eb;
+      border: none;
+      padding: 0 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-right: 1px solid #374151;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .search-bar input {
+      flex: 1;
+      background: #1f2937;
+      border: none;
+      color: #fff;
+      padding: 11px 14px;
       font-size: 0.92rem;
       outline: none;
     }
 
-    .search-box input:focus {
-      border-color: var(--accent);
-      background: #fff;
+    .search-bar input::placeholder {
+      color: #9ca3af;
     }
 
-    .cart-btn {
-      background: var(--ink);
-      color: #fff;
+    .search-btn {
+      background: var(--amazon-gold);
       border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
+      padding: 0 16px;
+      font-weight: 800;
+      color: #111827;
       cursor: pointer;
+    }
+
+    .search-btn:hover {
+      background: var(--amazon-orange);
+    }
+
+    /* Right Nav Actions */
+    .nav-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 14px;
     }
 
-    .cart-badge {
-      background: var(--accent);
+    .nav-pill {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .nav-pill strong {
+      display: block;
       color: #fff;
+      font-size: 0.86rem;
+    }
+
+    .cart-trigger {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cart-trigger:hover {
+      border-color: var(--amazon-gold);
+    }
+
+    .cart-count {
+      background: var(--amazon-orange);
+      color: #111827;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
+      font-weight: 900;
     }
 
-    /* Main Container */
-    .main {
-      max-width: 1180px;
+    /* Sub-navbar */
+    .sub-nav {
+      background: var(--subnav-bg);
+      padding: 8px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sub-nav-inner {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 20px;
-    }
-
-    .toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
     }
 
-    .cat-list {
+    .filter-chips {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .cat-btn {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      padding: 8px 14px;
+    .chip {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #e5e7eb;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: #6b7280;
+    }
+
+    .chip.active {
+      background: rgba(254, 189, 105, 0.16);
+      border-color: var(--amazon-gold);
+      color: var(--amazon-gold);
+    }
+
+    .sort-box {
+      background: var(--nav-bg);
+      color: #f3f4f6;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Hero Strip */
+    .hero-banner {
+      background: linear-gradient(120deg, #131c2e 0%, #1d293e 55%, #0f2922 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-banner h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .hero-tag {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cat-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .sort-select {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
 
     /* Product Grid */
-    .grid {
+    .product-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
 
-    .card {
+    .product-card {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+      transition: transform 0.2s, border-color 0.2s;
     }
 
-    .stage-wrap {
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--amazon-gold);
+    }
+
+    .stage-3d {
       position: relative;
-      height: 210px;
-      background: radial-gradient(circle at top, #f0fdfa 0%, #e2e8f0 100%);
-      border-bottom: 1px solid var(--line);
+      height: 220px;
+      background: radial-gradient(circle at center, #1e293b 0%, #0b101b 100%);
+      border-bottom: 1px solid var(--border);
       cursor: grab;
     }
 
-    .stage-wrap:active {
+    .stage-3d:active {
       cursor: grabbing;
     }
 
@@ -213,282 +342,587 @@
       display: block;
     }
 
-    .stage-hint {
-      position: absolute;
-      bottom: 8px;
-      right: 10px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #334155;
-      background: rgba(255, 255, 255, 0.86);
-      padding: 3px 8px;
-      border-radius: 999px;
-      pointer-events: none;
-    }
-
-    .cat-tag {
+    .badge-3d {
       position: absolute;
       top: 10px;
       left: 10px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-      background: var(--accent-soft);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      color: var(--prime-cyan);
+      font-size: 0.7rem;
+      font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
       pointer-events: none;
     }
 
-    .card-body {
+    .badge-deal {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .drag-tip {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #d1d5db;
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .card-info {
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
     }
 
-    .title {
-      font-size: 1.02rem;
+    .product-title {
+      font-size: 1.04rem;
       font-weight: 700;
-      color: var(--ink);
+      color: #fff;
     }
 
-    .desc {
-      font-size: 0.84rem;
-      color: var(--muted);
+    .product-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
-    .rating-row {
+    .rating-line {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    .rating-pill {
-      background: #fef3c7;
-      color: #92400e;
+    .stars {
+      color: var(--star-gold);
+      letter-spacing: 1px;
+    }
+
+    .rating-num {
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      color: #f3f4f6;
     }
 
-    .star {
-      color: var(--star);
-    }
-
-    .reviews {
-      color: var(--muted);
+    .review-count {
+      color: var(--prime-cyan);
       font-size: 0.78rem;
     }
 
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 8px;
-      border-top: 1px solid var(--line);
-      margin-top: auto;
+    .price-block {
+      margin-top: 2px;
     }
 
-    .price-box {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .price {
-      font-size: 1.12rem;
+    .price-now {
+      font-size: 1.32rem;
       font-weight: 800;
-      color: var(--ink);
-    }
-
-    .mrp {
-      font-size: 0.76rem;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-
-    .add-btn {
-      background: var(--accent);
       color: #fff;
+    }
+
+    .price-mrp {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-left: 6px;
+    }
+
+    .prime-line {
+      font-size: 0.76rem;
+      color: var(--prime-cyan);
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .btn-cart {
+      background: var(--amazon-gold);
+      color: #111827;
       border: none;
-      padding: 9px 14px;
+      padding: 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-cart:hover {
+      background: var(--amazon-orange-hover);
+    }
+
+    .btn-buy {
+      background: var(--amazon-orange);
+      color: #111827;
+      border: none;
+      padding: 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-buy:hover {
+      background: #e68a00;
+    }
+
+    /* Dedicated Dark Checkout Page */
+    .back-btn {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 14px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       cursor: pointer;
-    }
-
-    .add-btn:hover {
-      background: var(--accent-dark);
-    }
-
-    /* Cart Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      display: none;
-      justify-content: flex-end;
-      z-index: 60;
-    }
-
-    .drawer-backdrop.open {
-      display: flex;
-    }
-
-    .drawer {
-      width: 100%;
-      max-width: 390px;
-      background: var(--surface);
-      height: 100%;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .close-btn {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .cart-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.9rem;
-    }
-
-    .qty-ctrl {
-      display: flex;
+      margin-bottom: 18px;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .qty-ctrl button {
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--amazon-orange);
+      color: #111827;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    .panel-header h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #d1d5db;
+    }
+
+    .field input,
+    .field select {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--amazon-gold);
+    }
+
+    /* Payment Options */
+    .pay-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pay-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-deep);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .pay-option input {
+      accent-color: var(--amazon-orange);
+    }
+
+    /* Checkout Item List */
+    .checkout-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-pills button {
       width: 26px;
       height: 26px;
       border-radius: 6px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .checkout-btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      background: var(--success);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
       color: #fff;
       font-weight: 800;
-      font-size: 0.96rem;
       cursor: pointer;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--text-muted);
       margin-top: 10px;
     }
 
-    .order-msg {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--success);
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--amazon-gold);
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .place-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--amazon-gold), var(--amazon-orange));
+      color: #111827;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .place-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Order Confirmation Screen */
+    .confirm-card {
+      max-width: 560px;
+      margin: 24px auto;
+      background: var(--surface);
+      border: 1px solid var(--doom-emerald);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .confirm-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--doom-emerald);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 0 auto 14px;
+    }
+
+    .receipt-box {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      margin: 18px 0;
+      font-size: 0.88rem;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .receipt-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .receipt-row span:last-child {
       font-weight: 700;
-      min-height: 20px;
+      text-align: right;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <div class="brand">
-        <div class="brand-box">EC</div>
-        <div>
-          <h1>EC print</h1>
-          <span>Everyday Shopping &amp; 3D Print Store</span>
+  <!-- Amazon-Style Dark Header -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <div class="brand-logo" onclick="switchView('store-view')">
+        <div class="logo-emblem">EC</div>
+        <div class="brand-text">
+          <div class="brand-title">EC <span>print</span></div>
+          <div class="brand-sub">3D Marvel &amp; Doomsday Gear</div>
         </div>
       </div>
 
-      <div class="search-box">
-        <input id="search-input" type="search" placeholder="Search everyday items on EC print..." />
+      <div class="search-bar">
+        <select class="search-scope" id="scope-select">
+          <option value="All">All</option>
+          <option value="Costumes">Costumes</option>
+          <option value="Weapons & Shields">Weapons &amp; Shields</option>
+          <option value="Helmets & Masks">Helmets &amp; Masks</option>
+        </select>
+        <input id="search-input" type="search" placeholder="Search Thor hammer, Doom mask, Iron Man..." />
+        <button class="search-btn" type="button" onclick="renderStore()">Search</button>
       </div>
 
-      <button class="cart-btn" onclick="toggleCart(true)">
-        <span>Cart</span>
-        <span class="cart-badge" id="cart-count">0</span>
-      </button>
+      <div class="nav-actions">
+        <div class="nav-pill">
+          <span>Deliver to India</span>
+          <strong>Express 3D Dispatch</strong>
+        </div>
+
+        <button class="cart-trigger" type="button" onclick="openCheckout()">
+          <span>Cart</span>
+          <span class="cart-count" id="nav-cart-count">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="main">
-    <div class="toolbar">
-      <div class="cat-list" id="cat-list">
-        <button class="cat-btn active" data-cat="All">All Products</button>
-        <button class="cat-btn" data-cat="Apparel & Bags">Apparel &amp; Bags</button>
-        <button class="cat-btn" data-cat="Desk & Study">Desk &amp; Study</button>
-        <button class="cat-btn" data-cat="Kitchen & Daily">Kitchen &amp; Daily</button>
+  <!-- Sub-Navigation Bar -->
+  <div class="sub-nav">
+    <div class="sub-nav-inner">
+      <div class="filter-chips" id="filter-chips">
+        <button class="chip active" data-cat="All">All Avengers Gear</button>
+        <button class="chip" data-cat="Costumes">Hero &amp; Villain Costumes</button>
+        <button class="chip" data-cat="Weapons & Shields">Mjolnir &amp; Vibranium Shield</button>
+        <button class="chip" data-cat="Helmets & Masks">Iron Man &amp; Doom Masks</button>
       </div>
 
-      <select class="sort-select" id="sort-select">
-        <option value="popular">Sort: Popular</option>
+      <select class="sort-box" id="sort-select">
+        <option value="featured">Sort by: Featured</option>
         <option value="price-low">Price: Low to High</option>
         <option value="price-high">Price: High to Low</option>
-        <option value="rating">Highest Rated</option>
+        <option value="rating">Avg. Customer Review</option>
       </select>
     </div>
+  </div>
 
-    <div class="grid" id="product-grid"></div>
+  <!-- VIEW 1: STOREFRONT -->
+  <main class="view active" id="store-view">
+    <section class="hero-banner">
+      <div>
+        <h1>Avengers &amp; Doomsday 3D Edition — EC print</h1>
+        <p>Inspect every suit, shield, hammer, and mask in interactive 360° 3D before you order.</p>
+      </div>
+      <div class="hero-tag">Interactive 3D Models • Free Delivery</div>
+    </section>
+
+    <section class="product-grid" id="product-grid"></section>
   </main>
 
-  <!-- Cart Drawer -->
-  <div class="drawer-backdrop" id="drawer-backdrop" onclick="handleBackdropClick(event)">
-    <aside class="drawer">
+  <!-- VIEW 2: DEDICATED DARK CHECKOUT PAGE -->
+  <section class="view" id="checkout-view">
+    <button type="button" class="back-btn" onclick="switchView('store-view')">
+      ← Back to EC print Store
+    </button>
+
+    <div class="checkout-grid">
+      <!-- Left Column: Delivery, Payment & Items -->
       <div>
-        <div class="drawer-head">
-          <h2>EC print Bag</h2>
-          <button class="close-btn" onclick="toggleCart(false)">×</button>
+        <div class="panel">
+          <div class="panel-header">
+            <span class="step-num">1</span>
+            <h2>Delivery Address</h2>
+          </div>
+
+          <form id="checkout-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="cust-name">Full Name *</label>
+                <input id="cust-name" type="text" placeholder="Tony Stark / Customer Name" required />
+              </div>
+
+              <div class="field">
+                <label for="cust-phone">Mobile Number *</label>
+                <input id="cust-phone" type="tel" placeholder="9876543210" required />
+              </div>
+
+              <div class="field full">
+                <label for="cust-address">Street Address / Flat / Hostel *</label>
+                <input id="cust-address" type="text" placeholder="House No, Street, Landmark" required />
+              </div>
+
+              <div class="field">
+                <label for="cust-city">City &amp; State *</label>
+                <input id="cust-city" type="text" placeholder="Chennai, Tamil Nadu" required />
+              </div>
+
+              <div class="field">
+                <label for="cust-pin">PIN Code *</label>
+                <input id="cust-pin" type="text" placeholder="600001" required />
+              </div>
+            </div>
+          </form>
         </div>
-        <div class="cart-list" id="cart-list"></div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="step-num">2</span>
+            <h2>Select Payment Method</h2>
+          </div>
+
+          <div class="pay-options">
+            <label class="pay-option">
+              <input type="radio" name="pay-method" value="UPI (GPay / PhonePe / Paytm)" checked />
+              <span>UPI (GPay / PhonePe / Paytm)</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="pay-method" value="Credit / Debit Card" />
+              <span>Credit / Debit Card</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="pay-method" value="Cash on Delivery (COD)" />
+              <span>Cash on Delivery (COD)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="step-num">3</span>
+            <h2>Review Items in Your Order</h2>
+          </div>
+          <div id="checkout-items"></div>
+        </div>
       </div>
 
-      <div>
-        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.05rem;">
-          <span>Total</span>
-          <span id="cart-total">₹0</span>
+      <!-- Right Column: Dark Order Summary Card -->
+      <aside class="panel" style="position: sticky; top: 88px;">
+        <div class="panel-header">
+          <h2>EC print Order Summary</h2>
         </div>
-        <button class="checkout-btn" onclick="checkoutCart()">Checkout Now</button>
-        <div class="order-msg" id="order-msg"></div>
-      </div>
-    </aside>
-  </div>
+
+        <div class="summary-row">
+          <span>Items (<span id="sum-count">0</span>):</span>
+          <span id="sum-subtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery:</span>
+          <span style="color: var(--doom-emerald); font-weight: 700;">FREE</span>
+        </div>
+        <div class="summary-row">
+          <span>3D Protective Packaging:</span>
+          <span>₹0</span>
+        </div>
+
+        <div class="summary-total">
+          <span>Order Total:</span>
+          <span id="sum-total">₹0</span>
+        </div>
+
+        <button type="submit" form="checkout-form" class="place-btn">
+          Place Your Order
+        </button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 3: ORDER COMPLETED CONFIRMATION -->
+  <section class="view" id="confirm-view">
+    <div class="confirm-card">
+      <div class="confirm-icon">✓</div>
+      <h1 style="font-size: 1.55rem; font-weight: 900; color: var(--doom-emerald);">
+        Successfully Order Completed!
+      </h1>
+      <p style="color: var(--text-muted); margin-top: 6px; font-size: 0.92rem;">
+        Thank you for shopping at <strong>EC print</strong>. Your Avengers gear is being prepared for dispatch.
+      </p>
+
+      <div class="receipt-box" id="receipt-box"></div>
+
+      <button type="button" class="place-btn" style="max-width: 260px;" onclick="switchView('store-view')">
+        Continue Shopping
+      </button>
+    </div>
+  </section>
 
   <script type="module">
     import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
@@ -496,162 +930,216 @@
     const PRODUCTS = [
       {
         id: 1,
-        name: 'Custom Print Ceramic Mug',
-        category: 'Kitchen & Daily',
-        price: 299,
-        mrp: 449,
-        rating: 4.6,
-        reviews: 528,
-        color: 0x0f766e,
-        shape: 'mug',
-        desc: 'Glossy everyday mug with crisp full-wrap print quality.'
+        name: 'Thor Asgardian Battle Costume',
+        category: 'Costumes',
+        price: 3499,
+        mrp: 4999,
+        rating: 4.8,
+        reviews: 842,
+        deal: '29% OFF',
+        shape: 'thor-costume',
+        desc: 'Armored chest plates with metallic silver discs and flowing crimson cape.'
       },
       {
         id: 2,
-        name: 'Everyday Cotton Graphic Tee',
-        category: 'Apparel & Bags',
-        price: 599,
-        mrp: 899,
-        rating: 4.5,
-        reviews: 410,
-        color: 0x2563eb,
-        shape: 'tee',
-        desc: 'Soft breathable cotton t-shirt with fade-resistant print.'
+        name: 'Thor Mjolnir Hammer (Metal Finish)',
+        category: 'Weapons & Shields',
+        price: 2799,
+        mrp: 3999,
+        rating: 4.9,
+        reviews: 1290,
+        deal: 'Bestseller',
+        shape: 'thor-hammer',
+        desc: 'Heavy-duty forged silver hammer head with Norse engravings and leather-wrapped grip.'
       },
       {
         id: 3,
-        name: 'Hardcover Spiral Notebook',
-        category: 'Desk & Study',
-        price: 249,
-        mrp: 349,
+        name: 'Doctor Doom Doomsday Cloak & Armor Costume',
+        category: 'Costumes',
+        price: 3999,
+        mrp: 5499,
         rating: 4.7,
         reviews: 615,
-        color: 0xd97706,
-        shape: 'notebook',
-        desc: 'Smooth ruled pages and sturdy printed cover for daily notes.'
+        deal: 'Limited',
+        shape: 'doom-costume',
+        desc: 'Latverian steel chest armor paired with hooded emerald tunic and cloak.'
       },
       {
         id: 4,
-        name: 'Canvas Tote Carry Bag',
-        category: 'Apparel & Bags',
-        price: 399,
-        mrp: 599,
-        rating: 4.4,
-        reviews: 289,
-        color: 0x7c3aed,
-        shape: 'tote',
-        desc: 'Reusable heavy-duty canvas bag for books, groceries, and errands.'
+        name: 'Doctor Doom Steel Face Mask',
+        category: 'Helmets & Masks',
+        price: 1899,
+        mrp: 2699,
+        rating: 4.8,
+        reviews: 734,
+        deal: '25% OFF',
+        shape: 'doom-mask',
+        desc: 'Brushed gunmetal faceplate with riveted brow guard and menacing sculpted vents.'
       },
       {
         id: 5,
-        name: 'Insulated Sipper Bottle (750ml)',
-        category: 'Kitchen & Daily',
-        price: 549,
-        mrp: 799,
-        rating: 4.6,
-        reviews: 374,
-        color: 0xe11d48,
-        shape: 'bottle',
-        desc: 'Spill-resistant daily bottle with matte finish and sturdy lid.'
+        name: 'Captain America Vibranium Shield',
+        category: 'Weapons & Shields',
+        price: 2599,
+        mrp: 3699,
+        rating: 4.9,
+        reviews: 1540,
+        deal: 'Top Rated',
+        shape: 'cap-shield',
+        desc: 'Full-scale concentric red, white, and blue concentric rings with central silver star.'
       },
       {
         id: 6,
-        name: 'Desktop Organizer & Pen Stand',
-        category: 'Desk & Study',
-        price: 449,
-        mrp: 699,
-        rating: 4.5,
-        reviews: 198,
-        color: 0x334155,
-        shape: 'organizer',
-        desc: 'Keeps pens, markers, and small tools neat on your study desk.'
+        name: 'Captain America Stealth Tactical Costume',
+        category: 'Costumes',
+        price: 3299,
+        mrp: 4599,
+        rating: 4.6,
+        reviews: 528,
+        deal: '28% OFF',
+        shape: 'cap-costume',
+        desc: 'Deep navy tactical suit with silver chest star emblem and red-white midsection stripes.'
+      },
+      {
+        id: 7,
+        name: 'Iron Man Mark LXXXV LED Helmet Mask',
+        category: 'Helmets & Masks',
+        price: 2999,
+        mrp: 4299,
+        rating: 4.9,
+        reviews: 1680,
+        deal: 'Hot Deal',
+        shape: 'ironman-mask',
+        desc: 'Crimson and gold faceplate with glowing cyan arc-visor eyes.'
+      },
+      {
+        id: 8,
+        name: 'Iron Man Nano-Tech Armor Costume',
+        category: 'Costumes',
+        price: 4299,
+        mrp: 5999,
+        rating: 4.8,
+        reviews: 910,
+        deal: '28% OFF',
+        shape: 'ironman-costume',
+        desc: 'Crimson and gold armored suit featuring a glowing cyan chest Arc Reactor.'
       }
     ];
 
     let selectedCat = 'All';
     let searchTerm = '';
-    let sortBy = 'popular';
+    let sortBy = 'featured';
     const cart = {};
     const scenes = [];
 
-    function buildProductMesh(shape, colorHex) {
+    function buildAvengerMesh(shape) {
       const group = new THREE.Group();
-      const mainMat = new THREE.MeshStandardMaterial({
-        color: colorHex,
-        roughness: 0.35,
-        metalness: 0.12
-      });
-      const accentMat = new THREE.MeshStandardMaterial({
-        color: 0xf8fafc,
-        roughness: 0.5,
-        metalness: 0.08
-      });
-      const darkMat = new THREE.MeshStandardMaterial({
-        color: 0x1e293b,
-        roughness: 0.6,
-        metalness: 0.2
+
+      const silverMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85, roughness: 0.22 });
+      const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.8, roughness: 0.3 });
+      const redMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, metalness: 0.55, roughness: 0.28 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.85, roughness: 0.2 });
+      const blueMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.4, roughness: 0.4 });
+      const doomGreenMat = new THREE.MeshStandardMaterial({ color: 0x065f46, metalness: 0.2, roughness: 0.65 });
+      const leatherMat = new THREE.MeshStandardMaterial({ color: 0x78350f, metalness: 0.1, roughness: 0.8 });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.3, roughness: 0.3 });
+      const glowCyanMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        emissive: 0x0ea5e9,
+        emissiveIntensity: 1.4
       });
 
-      if (shape === 'mug') {
-        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.7, 1.25, 28), mainMat);
-        const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.735, 0.735, 0.28, 28), accentMat);
-        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.1, 14, 24, Math.PI), mainMat);
-        handle.rotation.z = -Math.PI / 2;
-        handle.position.set(0.74, 0, 0);
-        group.add(body, stripe, handle);
-      } else if (shape === 'tee') {
-        const torso = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.35, 0.32), mainMat);
-        const leftSleeve = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.45, 0.32), mainMat);
-        leftSleeve.position.set(-0.78, 0.42, 0);
-        leftSleeve.rotation.z = 0.25;
-        const rightSleeve = leftSleeve.clone();
-        rightSleeve.position.x = 0.78;
-        rightSleeve.rotation.z = -0.25;
-        const badge = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.35, 0.34), accentMat);
-        badge.position.set(0, 0.1, 0);
-        group.add(torso, leftSleeve, rightSleeve, badge);
-      } else if (shape === 'notebook') {
-        const cover = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.45, 0.24), mainMat);
-        const pages = new THREE.Mesh(new THREE.BoxGeometry(1.02, 1.38, 0.18), accentMat);
-        pages.position.z = 0.04;
-        const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.45, 12), darkMat);
-        spine.position.set(-0.56, 0, 0.06);
-        group.add(cover, pages, spine);
-      } else if (shape === 'tote') {
-        const bag = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.25, 0.42), mainMat);
-        const strapL = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.055, 12, 20, Math.PI), darkMat);
-        strapL.position.set(-0.32, 0.62, 0);
-        const strapR = strapL.clone();
-        strapR.position.x = 0.32;
-        group.add(bag, strapL, strapR);
-      } else if (shape === 'bottle') {
-        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.45, 24), mainMat);
-        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 0.32, 24), accentMat);
-        neck.position.y = 0.88;
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.24, 24), darkMat);
-        cap.position.y = 1.14;
-        group.add(body, neck, cap);
+      if (shape === 'thor-hammer') {
+        const head = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.68, 0.68), silverMat);
+        head.position.y = 0.48;
+        const capL = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.08, 16), darkSteelMat);
+        capL.rotation.z = Math.PI / 2;
+        capL.position.set(-0.6, 0.48, 0);
+        const capR = capL.clone();
+        capR.position.x = 0.6;
+        const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 1.25, 18), leatherMat);
+        handle.position.y = -0.35;
+        const pommel = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.12, 18), silverMat);
+        pommel.position.y = -0.98;
+        group.add(head, capL, capR, handle, pommel);
+      } else if (shape === 'cap-shield') {
+        const r1 = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.12, 40), redMat);
+        const r2 = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.82, 0.14, 40), whiteMat);
+        const r3 = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.16, 40), redMat);
+        const r4 = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.18, 40), blueMat);
+        const star = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.2, 5), silverMat);
+        group.add(r1, r2, r3, r4, star);
+        group.rotation.x = Math.PI / 2.3;
+      } else if (shape === 'ironman-mask') {
+        const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.85, 28, 28), redMat);
+        helmet.scale.set(0.86, 1.08, 0.92);
+        const faceplate = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.05, 0.5), goldMat);
+        faceplate.position.set(0, -0.05, 0.45);
+        const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.09, 0.1), glowCyanMat);
+        eyeL.position.set(-0.22, 0.14, 0.72);
+        eyeL.rotation.z = -0.12;
+        const eyeR = eyeL.clone();
+        eyeR.position.x = 0.22;
+        eyeR.rotation.z = 0.12;
+        group.add(helmet, faceplate, eyeL, eyeR);
+      } else if (shape === 'doom-mask') {
+        const hood = new THREE.Mesh(new THREE.SphereGeometry(0.92, 28, 28), doomGreenMat);
+        hood.scale.set(0.95, 1.12, 0.95);
+        const mask = new THREE.Mesh(new THREE.BoxGeometry(0.88, 1.08, 0.52), darkSteelMat);
+        mask.position.set(0, -0.04, 0.46);
+        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.16, 0.56), silverMat);
+        brow.position.set(0, 0.28, 0.48);
+        const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.08, 0.1), whiteMat);
+        eyeL.position.set(-0.2, 0.12, 0.74);
+        const eyeR = eyeL.clone();
+        eyeR.position.x = 0.2;
+        group.add(hood, mask, brow, eyeL, eyeR);
+      } else if (shape === 'thor-costume') {
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.35, 0.46), darkSteelMat);
+        const cape = new THREE.Mesh(new THREE.BoxGeometry(1.18, 1.5, 0.1), redMat);
+        cape.position.set(0, -0.05, -0.28);
+        group.add(torso, cape);
+        [[-0.25, 0.32], [0.25, 0.32], [-0.25, -0.05], [0.25, -0.05]].forEach(([x, y]) => {
+          const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.08, 20), silverMat);
+          disc.rotation.x = Math.PI / 2;
+          disc.position.set(x, y, 0.25);
+          group.add(disc);
+        });
+      } else if (shape === 'doom-costume') {
+        const tunic = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.42, 0.48), doomGreenMat);
+        const chest = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.65, 0.52), silverMat);
+        chest.position.y = 0.22;
+        const belt = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.16, 0.52), leatherMat);
+        belt.position.y = -0.22;
+        group.add(tunic, chest, belt);
+      } else if (shape === 'cap-costume') {
+        const suit = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.38, 0.46), blueMat);
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.07, 0.36, 0.48), redMat);
+        stripe.position.y = -0.22;
+        const star = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.08, 5), silverMat);
+        star.rotation.x = Math.PI / 2;
+        star.position.set(0, 0.26, 0.25);
+        group.add(suit, stripe, star);
       } else {
-        // organizer
-        const base = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.16, 0.75), darkMat);
-        base.position.y = -0.62;
-        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.36, 1.05, 24), mainMat);
-        cup.position.set(-0.28, -0.02, 0);
-        const slot = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.75, 0.55), accentMat);
-        slot.position.set(0.32, -0.17, 0);
-        group.add(base, cup, slot);
+        // ironman-costume
+        const armor = new THREE.Mesh(new THREE.BoxGeometry(1.06, 1.38, 0.46), redMat);
+        const goldAbs = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.48, 0.49), goldMat);
+        goldAbs.position.y = -0.18;
+        const reactor = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.1, 24), glowCyanMat);
+        reactor.rotation.x = Math.PI / 2;
+        reactor.position.set(0, 0.26, 0.25);
+        group.add(armor, goldAbs, reactor);
       }
 
       return group;
     }
 
-    function init3DCanvases() {
+    function init3DStages() {
       scenes.length = 0;
       document.querySelectorAll('.stage-canvas').forEach((canvas) => {
         const shape = canvas.dataset.shape;
-        const color = Number(canvas.dataset.color);
-        const width = canvas.clientWidth || 280;
-        const height = canvas.clientHeight || 210;
+        const width = canvas.clientWidth || 290;
+        const height = canvas.clientHeight || 220;
 
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
         renderer.setSize(width, height, false);
@@ -659,63 +1147,142 @@
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 50);
-        camera.position.set(0, 0.35, 3.6);
+        camera.position.set(0, 0.25, 3.6);
 
-        const ambient = new THREE.AmbientLight(0xffffff, 1.35);
-        const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
+        const ambient = new THREE.AmbientLight(0xffffff, 1.3);
+        const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
         keyLight.position.set(3, 4, 5);
-        scene.add(ambient, keyLight);
+        const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
+        rimLight.position.set(-3, -2, -4);
+        scene.add(ambient, keyLight, rimLight);
 
-        const mesh = buildProductMesh(shape, color);
+        const mesh = buildAvengerMesh(shape);
         scene.add(mesh);
 
-        let isDragging = false;
-        let prevX = 0;
-        let prevY = 0;
+        let dragging = false;
+        let lastX = 0;
+        let lastY = 0;
 
         canvas.addEventListener('pointerdown', (e) => {
-          isDragging = true;
-          prevX = e.clientX;
-          prevY = e.clientY;
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
         });
 
         window.addEventListener('pointerup', () => {
-          isDragging = false;
+          dragging = false;
         });
 
         canvas.addEventListener('pointermove', (e) => {
-          if (!isDragging) return;
-          const dx = e.clientX - prevX;
-          const dy = e.clientY - prevY;
-          mesh.rotation.y += dx * 0.012;
-          mesh.rotation.x += dy * 0.012;
-          prevX = e.clientX;
-          prevY = e.clientY;
+          if (!dragging) return;
+          mesh.rotation.y += (e.clientX - lastX) * 0.013;
+          mesh.rotation.x += (e.clientY - lastY) * 0.013;
+          lastX = e.clientX;
+          lastY = e.clientY;
         });
 
-        scenes.push({
-          renderer,
-          scene,
-          camera,
-          mesh,
-          getDragging: () => isDragging
-        });
+        scenes.push({ renderer, scene, camera, mesh, isDragging: () => dragging });
       });
     }
 
     function animate() {
       requestAnimationFrame(animate);
       for (const item of scenes) {
-        if (!item.getDragging()) {
-          item.mesh.rotation.y += 0.008;
+        if (!item.isDragging()) {
+          item.mesh.rotation.y += 0.009;
         }
         item.renderer.render(item.scene, item.camera);
       }
     }
 
-    function getFilteredProducts() {
+    window.switchView = function (viewId) {
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (viewId === 'store-view') {
+        init3DStages();
+      }
+    };
+
+    function updateCartBadge() {
+      const count = Object.values(cart).reduce((sum, q) => sum + q, 0);
+      document.getElementById('nav-cart-count').textContent = count;
+    }
+
+    window.addToCart = function (id, goCheckout = false) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartBadge();
+      if (goCheckout) {
+        openCheckout();
+      }
+    };
+
+    window.updateQty = function (id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      updateCartBadge();
+      renderCheckout();
+    };
+
+    window.openCheckout = function () {
+      const count = Object.values(cart).reduce((sum, q) => sum + q, 0);
+      if (count === 0) {
+        // If empty, add first featured item so user can inspect the checkout page immediately
+        cart[1] = 1;
+        updateCartBadge();
+      }
+      renderCheckout();
+      switchView('checkout-view');
+    };
+
+    function renderCheckout() {
+      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      if (entries.length === 0) {
+        switchView('store-view');
+        return;
+      }
+
+      let totalItems = 0;
+      let subtotal = 0;
+
+      document.getElementById('checkout-items').innerHTML = entries
+        .map(([id, qty]) => {
+          const item = PRODUCTS.find((p) => p.id === Number(id));
+          if (!item) return '';
+          totalItems += qty;
+          subtotal += item.price * qty;
+          return `
+            <div class="checkout-item">
+              <div>
+                <div style="font-weight:700; color:#fff;">${item.name}</div>
+                <div style="font-size:0.8rem; color:#9ca3af;">₹${item.price.toLocaleString('en-IN')} each</div>
+                <div class="qty-pills">
+                  <button type="button" onclick="updateQty(${item.id}, -1)">−</button>
+                  <span style="font-weight:800; min-width:20px; text-align:center;">${qty}</span>
+                  <button type="button" onclick="updateQty(${item.id}, 1)">+</button>
+                </div>
+              </div>
+              <div style="font-weight:800; font-size:1rem; color:#febd69;">
+                ₹${(item.price * qty).toLocaleString('en-IN')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.getElementById('sum-count').textContent = totalItems;
+      document.getElementById('sum-subtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+      document.getElementById('sum-total').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+    }
+
+    window.renderStore = function () {
+      searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
+      const scope = document.getElementById('scope-select').value;
+      const activeCat = scope !== 'All' ? scope : selectedCat;
+
       const list = PRODUCTS.filter((p) => {
-        const matchCat = selectedCat === 'All' || p.category === selectedCat;
+        const matchCat = activeCat === 'All' || p.category === activeCat;
         const matchText =
           p.name.toLowerCase().includes(searchTerm) ||
           p.desc.toLowerCase().includes(searchTerm);
@@ -725,42 +1292,37 @@
       if (sortBy === 'price-low') list.sort((a, b) => a.price - b.price);
       if (sortBy === 'price-high') list.sort((a, b) => b.price - a.price);
       if (sortBy === 'rating') list.sort((a, b) => b.rating - a.rating);
-      return list;
-    }
 
-    function renderGrid() {
-      const items = getFilteredProducts();
-      const grid = document.getElementById('product-grid');
-
-      grid.innerHTML = items
+      document.getElementById('product-grid').innerHTML = list
         .map(
           (p) => `
-          <article class="card">
-            <div class="stage-wrap">
-              <span class="cat-tag">${p.category}</span>
-              <canvas
-                class="stage-canvas"
-                data-shape="${p.shape}"
-                data-color="${p.color}"
-              ></canvas>
-              <span class="stage-hint">Drag to rotate 3D</span>
+          <article class="product-card">
+            <div class="stage-3d">
+              <span class="badge-3d">3D VIEW</span>
+              <span class="badge-deal">${p.deal}</span>
+              <canvas class="stage-canvas" data-shape="${p.shape}"></canvas>
+              <span class="drag-tip">Drag to spin 360°</span>
             </div>
 
-            <div class="card-body">
-              <h3 class="title">${p.name}</h3>
-              <p class="desc">${p.desc}</p>
+            <div class="card-info">
+              <h2 class="product-title">${p.name}</h2>
+              <p class="product-desc">${p.desc}</p>
 
-              <div class="rating-row">
-                <span class="rating-pill"><span class="star">★</span> ${p.rating.toFixed(1)}</span>
-                <span class="reviews">(${p.reviews} ratings)</span>
+              <div class="rating-line">
+                <span class="stars">★★★★★</span>
+                <span class="rating-num">${p.rating.toFixed(1)}</span>
+                <span class="review-count">(${p.reviews.toLocaleString('en-IN')})</span>
               </div>
 
-              <div class="card-footer">
-                <div class="price-box">
-                  <span class="price">₹${p.price.toLocaleString('en-IN')}</span>
-                  <span class="mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+              <div class="price-block">
+                <span class="price-now">₹${p.price.toLocaleString('en-IN')}</span>
+                <span class="price-mrp">M.R.P: ₹${p.mrp.toLocaleString('en-IN')}</span>
+                <div class="prime-line">✓ EC print Fast &amp; Free Delivery</div>
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="btn-cart" onclick="addToCart(${p.id}, false)">Add to Cart</button>
+                <button type="button" class="btn-buy" onclick="addToCart(${p.id}, true)">Buy Now</button>
               </div>
             </div>
           </article>
@@ -768,101 +1330,63 @@
         )
         .join('');
 
-      init3DCanvases();
-    }
-
-    window.addToCart = function (id) {
-      cart[id] = (cart[id] || 0) + 1;
-      document.getElementById('order-msg').textContent = '';
-      renderCart();
+      init3DStages();
     };
 
-    window.changeQty = function (id, delta) {
-      const next = (cart[id] || 0) + delta;
-      if (next <= 0) delete cart[id];
-      else cart[id] = next;
-      renderCart();
-    };
-
-    function renderCart() {
-      const entries = Object.entries(cart).filter(([, q]) => q > 0);
-      const totalQty = entries.reduce((sum, [, q]) => sum + q, 0);
-      document.getElementById('cart-count').textContent = totalQty;
-
-      const listEl = document.getElementById('cart-list');
-      if (entries.length === 0) {
-        listEl.innerHTML = '<p style="color:#5b6475; font-size:0.9rem;">Your EC print bag is empty.</p>';
-        document.getElementById('cart-total').textContent = '₹0';
-        return;
-      }
-
-      let totalPrice = 0;
-      listEl.innerHTML = entries
-        .map(([id, qty]) => {
-          const item = PRODUCTS.find((p) => p.id === Number(id));
-          if (!item) return '';
-          totalPrice += item.price * qty;
-          return `
-            <div class="cart-item">
-              <div>
-                <div style="font-weight:700;">${item.name}</div>
-                <div style="color:#5b6475; font-size:0.8rem;">₹${item.price.toLocaleString('en-IN')} each</div>
-              </div>
-              <div class="qty-ctrl">
-                <button onclick="changeQty(${item.id}, -1)">−</button>
-                <span>${qty}</span>
-                <button onclick="changeQty(${item.id}, 1)">+</button>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-
-      document.getElementById('cart-total').textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
-    }
-
-    window.toggleCart = function (open) {
-      document.getElementById('drawer-backdrop').classList.toggle('open', open);
-    };
-
-    window.handleBackdropClick = function (e) {
-      if (e.target.id === 'drawer-backdrop') toggleCart(false);
-    };
-
-    window.checkoutCart = function () {
-      const hasItems = Object.values(cart).some((q) => q > 0);
-      const msgEl = document.getElementById('order-msg');
-      if (!hasItems) {
-        msgEl.style.color = '#dc2626';
-        msgEl.textContent = 'Add at least one item before checkout.';
-        return;
-      }
-      Object.keys(cart).forEach((k) => delete cart[k]);
-      renderCart();
-      msgEl.style.color = '#16a34a';
-      msgEl.textContent = 'Order placed! Thank you for shopping at EC print.';
-    };
-
-    document.getElementById('cat-list').addEventListener('click', (e) => {
-      if (!e.target.classList.contains('cat-btn')) return;
-      document.querySelectorAll('.cat-btn').forEach((b) => b.classList.remove('active'));
+    // Category Chips
+    document.getElementById('filter-chips').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('chip')) return;
+      document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
       e.target.classList.add('active');
       selectedCat = e.target.dataset.cat;
-      renderGrid();
+      document.getElementById('scope-select').value = 'All';
+      renderStore();
     });
 
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      searchTerm = e.target.value.trim().toLowerCase();
-      renderGrid();
-    });
-
+    document.getElementById('scope-select').addEventListener('change', renderStore);
+    document.getElementById('search-input').addEventListener('input', renderStore);
     document.getElementById('sort-select').addEventListener('change', (e) => {
       sortBy = e.target.value;
-      renderGrid();
+      renderStore();
     });
 
-    renderGrid();
-    renderCart();
+    // Checkout Form Submit
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const city = document.getElementById('cust-city').value.trim();
+      const pin = document.getElementById('cust-pin').value.trim();
+      const payMethod = document.querySelector('input[name="pay-method"]:checked').value;
+
+      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      let total = 0;
+      const summaryNames = entries.map(([id, qty]) => {
+        const p = PRODUCTS.find((item) => item.id === Number(id));
+        total += p.price * qty;
+        return `${p.name} × ${qty}`;
+      });
+
+      const orderId = 'ECP-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('receipt-box').innerHTML = `
+        <div class="receipt-row"><span>Order ID</span><span>#${orderId}</span></div>
+        <div class="receipt-row"><span>Store</span><span>EC print</span></div>
+        <div class="receipt-row"><span>Customer</span><span>${name} (${phone})</span></div>
+        <div class="receipt-row"><span>Address</span><span>${address}, ${city} - ${pin}</span></div>
+        <div class="receipt-row"><span>Items</span><span>${summaryNames.join(', ')}</span></div>
+        <div class="receipt-row"><span>Payment</span><span>${payMethod}</span></div>
+        <div class="receipt-row"><span>Total Paid</span><span style="color:#febd69;">₹${total.toLocaleString('en-IN')}</span></div>
+      `;
+
+      Object.keys(cart).forEach((k) => delete cart[k]);
+      updateCartBadge();
+      document.getElementById('checkout-form').reset();
+      switchView('confirm-view');
+    });
+
+    renderStore();
     animate();
   </script>
 </body>
