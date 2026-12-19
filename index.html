@@ -1,3 +1,4 @@
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -680,7 +681,8 @@
             <option value="Cash on Delivery">Cash on Delivery</option>
           </select>
         </div>
-        <button type="submit" class="submit-order-btn">Place Order</button>
+        <p id="order-error" style="display:none; color:#fca5a5; font-size:0.84rem; margin-top:8px; font-weight:600;"></p>
+        <button type="submit" class="submit-order-btn" id="place-order-btn">Place Order</button>
       </form>
     </div>
   </section>
@@ -971,7 +973,18 @@
 
     document.getElementById('search-input').addEventListener('input', renderProducts);
 
-    document.getElementById('order-form').addEventListener('submit', (e) => {
+    const ORDER_API_URL = 'https://place-the-order.onrender.com/api/orders';
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    document.getElementById('order-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const entries = Object.entries(cart).filter(([, q]) => q > 0);
       if (entries.length === 0) {
@@ -979,33 +992,65 @@
         return;
       }
 
+      const errorEl = document.getElementById('order-error');
+      const submitBtn = document.getElementById('place-order-btn');
+      errorEl.style.display = 'none';
+      errorEl.textContent = '';
+
       const name = document.getElementById('buyer-name').value.trim();
       const phone = document.getElementById('buyer-phone').value.trim();
       const address = document.getElementById('buyer-address').value.trim();
       const pay = document.getElementById('buyer-pay').value;
 
-      let total = 0;
-      const summary = entries.map(([id, qty]) => {
+      const items = entries.map(([id, qty]) => {
         const p = PRODUCTS.find((item) => item.id === Number(id));
-        total += p.price * qty;
-        return `${p.name} × ${qty}`;
+        return { id: p.id, name: p.name, price: p.price, qty };
       });
+      const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const summary = items.map((i) => `${i.name} × ${i.qty}`);
 
-      const orderId = 'EC-' + Math.floor(100000 + Math.random() * 900000);
-      document.getElementById('receipt-box').innerHTML = `
-        <div class="receipt-row"><span>Order ID</span><span>#${orderId}</span></div>
-        <div class="receipt-row"><span>Store</span><span>EC print</span></div>
-        <div class="receipt-row"><span>Customer</span><span>${name} (${phone})</span></div>
-        <div class="receipt-row"><span>Address</span><span>${address}</span></div>
-        <div class="receipt-row"><span>Items</span><span>${summary.join(', ')}</span></div>
-        <div class="receipt-row"><span>Payment</span><span>${pay}</span></div>
-        <div class="receipt-row"><span>Total</span><span>₹${total.toLocaleString('en-IN')}</span></div>
-      `;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Placing Order...';
 
-      Object.keys(cart).forEach((k) => delete cart[k]);
-      updateCartCount();
-      document.getElementById('order-form').reset();
-      goScreen('done-screen');
+      try {
+        const res = await fetch(ORDER_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customer: { name, phone, address },
+            items,
+            total,
+            paymentMethod: pay
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || 'Could not place order. Please try again.');
+        }
+
+        const orderId = data.order?.orderId || ('EC-' + Math.floor(100000 + Math.random() * 900000));
+        document.getElementById('receipt-box').innerHTML = `
+          <div class="receipt-row"><span>Order ID</span><span>#${escapeHtml(orderId)}</span></div>
+          <div class="receipt-row"><span>Store</span><span>EC print</span></div>
+          <div class="receipt-row"><span>Customer</span><span>${escapeHtml(name)} (${escapeHtml(phone)})</span></div>
+          <div class="receipt-row"><span>Address</span><span>${escapeHtml(address)}</span></div>
+          <div class="receipt-row"><span>Items</span><span>${escapeHtml(summary.join(', '))}</span></div>
+          <div class="receipt-row"><span>Payment</span><span>${escapeHtml(pay)}</span></div>
+          <div class="receipt-row"><span>Total</span><span>₹${total.toLocaleString('en-IN')}</span></div>
+        `;
+
+        Object.keys(cart).forEach((k) => delete cart[k]);
+        updateCartCount();
+        document.getElementById('order-form').reset();
+        goScreen('done-screen');
+      } catch (err) {
+        errorEl.textContent = err.message || 'Server error. If the backend is waking up, wait a moment and try again.';
+        errorEl.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Place Order';
+      }
     });
 
     // Register Service Worker for PWA
@@ -1037,4 +1082,3 @@
   </script>
 </body>
 </html>
-
